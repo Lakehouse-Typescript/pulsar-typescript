@@ -1,0 +1,93 @@
+{
+  "name": "pulsar-typescript",
+  "version": "0.1.0",
+  "description": "Run a standalone Pulsar binary protocol broker or embed durable messaging in Node.js.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lakehouse-Typescript/pulsar-typescript.git"
+  },
+  "homepage": "https://github.com/Lakehouse-Typescript/pulsar-typescript#readme",
+  "bugs": {
+    "url": "https://github.com/Lakehouse-Typescript/pulsar-typescript/issues"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "pulsar",
+    "message-broker",
+    "pubsub",
+    "typescript",
+    "debezium"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./checkpoints": {
+      "types": "./dist/integrations/checkpoints.d.ts",
+      "default": "./dist/integrations/checkpoints.js"
+    },
+    "./pipelines": {
+      "types": "./dist/integrations/pipelines.d.ts",
+      "default": "./dist/integrations/pipelines.js"
+    },
+    "./events": {
+      "types": "./dist/integrations/events.d.ts",
+      "default": "./dist/integrations/events.js"
+    },
+    "./kafka": {
+      "types": "./dist/integrations/kafka.d.ts",
+      "default": "./dist/integrations/kafka.js"
+    }
+  },
+  "bin": {
+    "pulsar-typescript": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "spec",
+    "examples",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "GUIDE.md",
+    "INTEGRATIONS.md"
+  ],
+  "scripts": {
+    "generate": "buffers-protocol generate -I spec -o src/generated spec/PulsarApi.proto",
+    "build": "npm run generate && tsc -p tsconfig.json",
+    "typecheck": "npm run generate && tsc -p tsconfig.check.json",
+    "test": "npm run build && node --test --test-timeout=30000 test/*.test.mjs",
+    "start": "npm run build && node dist/cli.js",
+    "demo": "npm run build && node examples/orders.mjs",
+    "prepack": "npm run build",
+    "format": "prettier --write src test examples scripts package.json tsconfig.json",
+    "test:go": "npm run build && node scripts/go-client.mjs",
+    "test:interop": "npm run build && npm ci --prefix scripts/interop --no-audit --no-fund && node --test --test-timeout=30000 scripts/interop/*.test.mjs",
+    "demo:cdc": "npm run build && node examples/cdc.mjs",
+    "test:package": "npm run build && node scripts/package.mjs",
+    "lint": "oxlint . --disable-nested-config --deny-warnings",
+    "test:stress": "npm run build && node scripts/stress.mjs",
+    "demo:checkpoints": "npm run build && node scripts/ecosystem.mjs --demo",
+    "test:ecosystem": "npm run build && node scripts/ecosystem.mjs"
+  },
+  "dependencies": {
+    "buffers-protocol": ">=0.3.0",
+    "snappyjs": ">=0.7"
+  },
+  "devDependencies": {
+    "@types/node": ">=22.15",
+    "@types/snappyjs": ">=0.7",
+    "debezium": ">=0.4.0",
+    "oxlint": ">=1.0",
+    "prettier": ">=3",
+    "typescript": ">=5.9"
+  }
+}
