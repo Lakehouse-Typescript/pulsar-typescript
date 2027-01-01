@@ -1,5 +1,9 @@
 # Connecting Pulsar to a data pipeline
 
+[Project overview](README.md) · [Quick start](README.md#try-a-restart) · [CLI](README.md#run-the-local-cli) · [Guide](GUIDE.md)
+
+[Choose a recovery boundary](#choose-a-recovery-boundary) · [Transferia](#transferia) · [Debezium, SeaTunnel and Arrow](#debezium-seatunnel-and-arrow) · [Airbyte checkpoint intervals](#airbyte-checkpoint-intervals) · [AsyncAPI and CloudEvents](#asyncapi-and-cloudevents) · [Kafka](#kafka) · [Run the optional checks](#run-the-optional-checks)
+
 Start with `npm run demo:cdc` for a standalone example. The embedded broker supplies producers, consumers, durable subscriptions and batch acknowledgments. The optional imports below use plain records and public interfaces. Install the companion packages you choose in your application.
 
 The snippets use an embedded `client` from [the quickstart](README.md), a subscribed `consumer` and an output `producer`. Each call to `processBatch` handles one bounded set of messages. Run successive calls in a loop for a continuous worker.

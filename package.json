@@ -61,6 +61,7 @@
     "INTEGRATIONS.md"
   ],
   "scripts": {
+    "cli": "node dist/cli.js",
     "generate": "buffers-protocol generate -I spec -o src/generated spec/PulsarApi.proto",
     "build": "npm run generate && tsc -p tsconfig.json",
     "typecheck": "npm run generate && tsc -p tsconfig.check.json",

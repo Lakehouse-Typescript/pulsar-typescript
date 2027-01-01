@@ -13,7 +13,7 @@ const help = `Usage: pulsar-typescript [options]
       --max-message-size <n>     Maximum message bytes (5242880)
       --deduplication            Track producer sequence IDs across restarts
   -h, --help                     Show usage
-      --version                  Show package version
+      --version                  Print the installed version
 
 Set PULSAR_TOKEN to require token authentication on both listeners.`;
 

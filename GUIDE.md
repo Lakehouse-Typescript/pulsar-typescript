@@ -1,5 +1,9 @@
 # Running Pulsar TypeScript
 
+[Project overview](README.md) · [Quick start](README.md#try-a-restart) · [CLI](README.md#run-the-local-cli)
+
+[Deployment](#deployment) · [Topics and delivery](#topics-and-delivery) · [Subscriptions](#subscriptions) · [Batch processing and offsets](#batch-processing-and-offsets) · [Recovery and retention](#recovery-and-retention) · [HTTP administration](#http-administration) · [Protocol and verification](#protocol-and-verification)
+
 ## Deployment
 
 A single Node.js process owns each SQLite directory. Use one process per directory and place clients on a trusted network. The TCP and HTTP listeners use plaintext. For connections across networks, provide encryption at the network boundary. Deploy Apache Pulsar with BookKeeper for distributed replication, broker failover, transactions, geo-replication or tiered storage.

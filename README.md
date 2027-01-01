@@ -2,7 +2,7 @@
 
 Run a standalone Pulsar broker in Node.js or embed it in an application. Apache Pulsar clients and local TypeScript producers and consumers share the same topics, message IDs and durable subscriptions.
 
-Node.js 22.15+ · ESM · [Quick start](#try-a-restart) · [Install from source](#install-from-source) · [Guide](GUIDE.md) · [Integrations](INTEGRATIONS.md) · [Recovery demo](examples/orders.mjs) · [Apache 2.0](LICENSE)
+Node.js 22.15+ · ESM · [Quick start](#try-a-restart) · [Install from source](#install-from-source) · [CLI](#run-the-local-cli) · [Guide](GUIDE.md) · [Integrations](INTEGRATIONS.md) · [Recovery demo](examples/orders.mjs) · [Apache 2.0](LICENSE)
 
 ## Try a restart
 
@@ -18,6 +18,17 @@ The example sends three orders, acknowledges the first and third, and reopens th
 Run `npm run demo:cdc` for a [standalone change stream](examples/cdc.mjs). Both demos use the local broker and work from a single checkout.
 
 ## Install from source
+
+### Run the local CLI
+
+After `npm install` and `npm run build` in the repository root, use these commands to see the options and version for `pulsar-typescript`.
+
+```sh
+npm run --silent cli -- --help
+npm run --silent cli -- --version
+```
+
+### Test the npm archive
 
 From the repository root, build the package and try it in a temporary project.
 
