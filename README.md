@@ -117,7 +117,7 @@ try {
 }
 ```
 
-Run `npm run demo:checkpoints` with Debezium and lakecheckpoints available. The [example](examples/checkpoints.mjs) recovers a lost destination reply across a restart and checks both partitions, the destination rows and the broker backlog.
+Run `npm run demo:checkpoints` with Debezium and LakeFlow available. The [example](examples/checkpoints.mjs) recovers a lost destination reply across a restart and checks both partitions, the destination rows and the broker backlog.
 
 ## Connect other packages
 
@@ -126,7 +126,7 @@ Choose the imports your application uses. All four ship with Pulsar and work ind
 | Import | Use |
 | --- | --- |
 | `pulsar-typescript/pipelines` | Read Debezium events, write Airbyte checkpoint intervals and preserve SeaTunnel row kinds |
-| `pulsar-typescript/checkpoints` | Build contiguous ranges and replayable batches for lakecheckpoints and LakeReplay |
+| `pulsar-typescript/checkpoints` | Build contiguous ranges and replayable batches for LakeFlow checkpoints and replay |
 | `pulsar-typescript/events` | Bind AsyncAPI operations and carry structured CloudEvents, JSON, text or bytes |
 | `pulsar-typescript/kafka` | Bridge kafka-platform records with binary keys, repeated headers and tombstones |
 

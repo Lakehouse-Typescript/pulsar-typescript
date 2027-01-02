@@ -14,7 +14,7 @@ Use a durable subscription to resume on reconnect. When a destination also track
 
 ```ts
 import { checkpointBatch } from "pulsar-typescript/checkpoints";
-import { openWriter, publishSqlite } from "lakecheckpoints";
+import { openWriter, publishSqlite } from "lakeflow/checkpoints";
 
 const writer = await openWriter(store, {
   pipeline: "archive-orders",
@@ -189,4 +189,4 @@ npm run demo:checkpoints
 npm run test:ecosystem
 ```
 
-The checkpoint demo uses `debezium` and `lakecheckpoints-typescript`. The full suite adds `seatunnel-typescript`, `airbyte-typescript`, `arrow-typescript`, `lakereplay-typescript`, `asyncapi-typescript`, `cloudevents-typescript` and `kafka-platform`. It checks TypeScript compatibility, lost replies, broker restarts, split updates, state delivery, schema validation and a round trip through a running Kafka broker.
+The checkpoint demo uses the `debezium` and `lakeflow-typescript` checkouts. Install `lakeflow` for the checkpoint and replay imports. The full suite adds `seatunnel-typescript`, `airbyte-typescript`, `arrow-typescript`, `asyncapi-typescript`, `cloudevents-typescript` and `kafka-platform`. It checks TypeScript compatibility, lost replies, broker restarts, split updates, state delivery, schema validation and a round trip through a running Kafka broker.

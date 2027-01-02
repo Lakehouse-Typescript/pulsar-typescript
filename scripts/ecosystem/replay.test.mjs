@@ -3,13 +3,13 @@ import assert from "node:assert/strict";
 import { mkdtemp, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { createPlan, replayOffsets, runCheckpointReplay } from "lakereplay";
-import { openWriter } from "lakecheckpoints";
-import { SqliteStore } from "lakecheckpoints/sqlite";
+import { createPlan, replayOffsets, runCheckpointReplay } from "lakeflow/replay";
+import { openWriter } from "lakeflow/checkpoints";
+import { SqliteStore } from "lakeflow/checkpoints/sqlite";
 import { createPulsarServer } from "pulsar-typescript";
 import { checkpointBatch } from "pulsar-typescript/checkpoints";
 
-test("LakeReplay recovers every lost publication reply across writer and broker restarts", async (t) => {
+test("LakeFlow replay recovers every lost publication reply across writer and broker restarts", async (t) => {
   const dataDirectory = await mkdtemp(join(tmpdir(), "pulsar-replay-"));
   let server, store, producer;
   async function close() {

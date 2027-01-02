@@ -77,7 +77,7 @@ export function pulsarRanges(
   return [...ranges.values()].sort((a, b) => a.partition - b.partition);
 }
 
-/** Build a lakecheckpoints input from immutable message fields. Retries retain their identity. */
+/** Build a LakeFlow checkpoint input from immutable message fields. Retries retain their identity. */
 export function checkpointBatch(
   messages: readonly Message[],
   version = "1",

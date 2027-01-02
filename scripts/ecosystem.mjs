@@ -19,13 +19,12 @@ const demo = process.argv.includes("--demo");
 const root = resolve(process.env.PULSAR_ECOSYSTEM_ROOT ?? "..");
 const cwd = await mkdtemp(join(tmpdir(), "pulsar-ecosystem-"));
 const modules = join(cwd, "node_modules");
-const projects = ["debezium", "lakecheckpoints-typescript"];
+const projects = ["debezium", "lakeflow-typescript"];
 if (!demo) {
   projects.push(
     "airbyte-typescript",
     "seatunnel-typescript",
     "arrow-typescript",
-    "lakereplay-typescript",
     "kafka-platform",
     "asyncapi-typescript",
     "cloudevents-typescript",
@@ -43,11 +42,7 @@ try {
   await mkdir(modules);
   await symlink(resolve("."), join(modules, "pulsar-typescript"), "junction");
   for (const name of projects) {
-    const packageName =
-      {
-        "lakecheckpoints-typescript": "lakecheckpoints",
-        "lakereplay-typescript": "lakereplay",
-      }[name] ?? name;
+    const packageName = name === "lakeflow-typescript" ? "lakeflow" : name;
     const source = [
       join(root, name),
       resolve("node_modules", packageName),

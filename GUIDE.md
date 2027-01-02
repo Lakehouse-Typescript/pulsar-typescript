@@ -122,6 +122,6 @@ The broker implements the operations above using the [Pulsar binary protocol](ht
 - `npm run test:stress -- 10000` runs four shared consumers against an in-memory log.
 - `npm run test:package` installs a fresh archive and runs the CLI, HTTP and TCP checks plus a strict TypeScript consumer.
 - `npm run demo:cdc` runs change processing with the standalone broker.
-- `npm run demo:checkpoints` runs Debezium and lakecheckpoints with persistent storage. `npm run test:ecosystem` adds the full set of [integration checks](INTEGRATIONS.md).
+- `npm run demo:checkpoints` runs Debezium and LakeFlow with persistent storage. `npm run test:ecosystem` adds the full set of [integration checks](INTEGRATIONS.md).
 
 Set `NODE_DEBUG=pulsar` to trace incoming command names, payload lengths, outgoing commands and protocol errors.

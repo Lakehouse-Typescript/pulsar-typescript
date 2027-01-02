@@ -5,8 +5,8 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { SourceRecord } from "debezium/connect";
 import { PulsarServerSink } from "debezium/server";
-import { openWriter, publishSqlite } from "lakecheckpoints";
-import { SqliteStore } from "lakecheckpoints/sqlite";
+import { openWriter, publishSqlite } from "lakeflow/checkpoints";
+import { SqliteStore } from "lakeflow/checkpoints/sqlite";
 import { createPulsarServer } from "pulsar-typescript";
 import { checkpointBatch, pulsarPosition } from "pulsar-typescript/checkpoints";
 

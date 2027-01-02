@@ -25,8 +25,8 @@ import {
   airbyteRows,
   debeziumChanges,
 } from "seatunnel-typescript";
-import { type InputBatch, kafkaRanges } from "lakecheckpoints";
-import { type ReplayOffset } from "lakereplay";
+import { type InputBatch, kafkaRanges } from "lakeflow/checkpoints";
+import { type ReplayOffset } from "lakeflow/replay";
 import { type MessageCodec } from "asyncapi-typescript";
 import {
   type KafkaConsumerRecord,

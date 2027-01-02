@@ -69,7 +69,7 @@ try {
     import {pulsarBinding} from "pulsar-typescript/events";
     import {fromKafka,toKafka} from "pulsar-typescript/kafka";
     import {debeziumRecords} from "pulsar-typescript/pipelines";
-    for (const name of ["debezium","airbyte-typescript","seatunnel-typescript","arrow-typescript","lakecheckpoints","lakereplay","cloudevents-typescript","asyncapi-typescript","kafka-platform"]) {
+    for (const name of ["debezium","airbyte-typescript","seatunnel-typescript","arrow-typescript","lakeflow","cloudevents-typescript","asyncapi-typescript","kafka-platform"]) {
       try { import.meta.resolve(name); } catch { continue; }
       throw Error("Unexpected dependency "+name);
     }
